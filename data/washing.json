@@ -1,0 +1,260 @@
+{
+  "_說明": "清洗與農藥殘留說明。general 是「怎麼洗」選單的通用說明；groups 依食材類型給各食材的清洗重點。內容依農業部農業藥物試驗所「安心享用蔬果的正確知識」「蔬果幼苗的成長」及各食材教材改寫。",
+  "source": {
+    "title": "國產農漁畜產品教材：安心享用蔬果的正確知識、蔬果幼苗的成長",
+    "publisher": "農業部農業藥物試驗所",
+    "year": "2025"
+  },
+  "general": [
+    "最好的洗法就是「流動的清水」，表面凹凸的蔬果再搭配軟毛刷，就能沖掉大部分殘留在表面的農藥",
+    "不必泡鹽水：鹽會讓表面的農藥更容易滲進蔬果裡；小蘇打、醋也不會「中和」農藥，反而影響風味",
+    "不建議用清潔劑洗蔬果，界面活性劑本身也可能殘留；真的用了就要再用清水沖乾淨",
+    "清洗、去皮、切掉蒂頭、汆燙、煮熟，每多一道處理，殘留就再少一些",
+    "先洗再切：切開後再洗，水和髒東西容易從切口跑進去，營養也會流失",
+    "買的時候選有「國產溯源證明」（產銷履歷、有機、QR Code）的蔬果，吃當季盛產的，用藥通常也比較少",
+    "路邊、田埂、水溝旁的野菜雖然沒噴藥，但可能沾到其他污染，不建議隨意採來吃"
+  ],
+  "groups": {
+    "head": {
+      "lines": [
+        "先剝掉最外面1～2層葉子丟掉",
+        "取出要吃的份量，一片一片用流動水沖洗，葉子凹處也要沖到"
+      ],
+      "ids": [
+        "cabbage",
+        "napa-cabbage",
+        "lettuce"
+      ]
+    },
+    "leafy": {
+      "lines": [
+        "先摘掉黃葉、爛葉，切掉根部",
+        "用流動水沖洗葉片和葉柄的凹處；根部和莖葉交接處容易卡沙土，要特別沖乾淨",
+        "要煮之前才洗，洗好的菜不要再放回冰箱，容易爛"
+      ],
+      "ids": [
+        "bok-choy",
+        "xiao-bai-cai",
+        "spinach",
+        "water-spinach",
+        "sweet-potato-leaves",
+        "chinese-kale",
+        "mustard-greens",
+        "amaranth",
+        "chinese-chive",
+        "green-onion",
+        "chayote-shoots"
+      ]
+    },
+    "skin": {
+      "lines": [
+        "連皮吃的蔬菜，以流動水沖洗為主，表面凹凸的可用軟毛刷輕刷",
+        "先沖洗再切掉蒂頭；甜椒、辣椒要切開去籽"
+      ],
+      "ids": [
+        "tomato",
+        "eggplant",
+        "zucchini",
+        "chili",
+        "okra",
+        "asparagus"
+      ]
+    },
+    "gourd": {
+      "lines": [
+        "先用流動水沖洗外皮，再切掉頭尾",
+        "要去皮、去籽的瓜類，削好後稍微再沖一下就可以"
+      ],
+      "ids": [
+        "cucumber",
+        "bitter-gourd",
+        "luffa",
+        "pumpkin"
+      ]
+    },
+    "root": {
+      "lines": [
+        "用軟毛刷在流動水下把泥土刷乾淨，再削皮",
+        "削皮本身就能去掉大部分表面殘留；不要泡鹽水"
+      ],
+      "ids": [
+        "carrot",
+        "potato",
+        "sweet-potato",
+        "taro",
+        "daikon",
+        "yam",
+        "ginger"
+      ]
+    },
+    "shoot": {
+      "lines": [
+        "筍類要剝殼、削掉粗皮，再用流動水沖洗",
+        "剝殼前先沖一下外殼，避免把髒東西帶到筍肉"
+      ],
+      "ids": [
+        "bamboo-shoot",
+        "water-bamboo"
+      ]
+    },
+    "bulb": {
+      "lines": [
+        "剝掉乾燥的外皮，切掉頭尾，再用清水沖一下"
+      ],
+      "ids": [
+        "onion",
+        "garlic"
+      ]
+    },
+    "pod": {
+      "lines": [
+        "先摘掉頭尾和老筋，再用流動水沖洗",
+        "洗好瀝乾再切段，一定要煮熟才吃"
+      ],
+      "ids": [
+        "yardlong-bean",
+        "green-bean"
+      ]
+    },
+    "floret": {
+      "lines": [
+        "先切成小朵，再用流動水沖洗，花球縫隙也要沖到",
+        "要冷藏的先不要洗，洗過很容易發霉"
+      ],
+      "ids": [
+        "broccoli",
+        "cauliflower"
+      ]
+    },
+    "berry": {
+      "lines": [
+        "連著果梗用剪刀剪下要吃的份量，用流動水沖洗後再去蒂、去梗",
+        "不要直接用手拔，或洗之前先摘蒂，水容易從破口跑進果肉",
+        "現採的也要洗過再吃"
+      ],
+      "ids": [
+        "strawberry",
+        "grape"
+      ]
+    },
+    "peel": {
+      "lines": [
+        "果皮不吃的水果，也要先用流動水沖洗外皮再剝或切",
+        "這樣切的時候，果皮上的髒東西和殘留才不會被刀子帶到果肉"
+      ],
+      "ids": [
+        "banana",
+        "orange",
+        "tankan",
+        "murcott",
+        "lemon",
+        "grapefruit",
+        "pomelo",
+        "mango",
+        "papaya",
+        "pineapple",
+        "watermelon",
+        "honeydew",
+        "oriental-melon",
+        "kiwi",
+        "avocado",
+        "passion-fruit",
+        "dragon-fruit",
+        "lychee",
+        "sugar-apple",
+        "atemoya"
+      ]
+    },
+    "skinfruit": {
+      "lines": [
+        "連皮吃的水果，以流動水沖洗為主，必要時用軟毛刷輕刷",
+        "洗好再切掉蒂頭或果臍"
+      ],
+      "ids": [
+        "guava",
+        "wax-apple",
+        "star-fruit",
+        "persimmon",
+        "plum",
+        "peach",
+        "pear",
+        "indian-jujube",
+        "kumquat",
+        "red-jujube"
+      ]
+    },
+    "mushroom": {
+      "lines": [
+        "菇類吸水快，要煮之前再用流動水快速沖一下就好，不要久泡",
+        "乾木耳、乾香菇先沖掉灰塵，再泡水泡開"
+      ],
+      "ids": [
+        "shiitake",
+        "enoki",
+        "wood-ear",
+        "king-oyster"
+      ]
+    },
+    "nori": {
+      "lines": [
+        "用清水浸洗幾次，再用網篩撈起，洗到沒有沙為止"
+      ],
+      "ids": [
+        "nori"
+      ]
+    },
+    "dried": {
+      "lines": [
+        "乾金針先用清水沖一下，再泡水泡軟，泡過的水倒掉不要用"
+      ],
+      "ids": [
+        "daylily"
+      ]
+    },
+    "egg": {
+      "lines": [
+        "蛋不要先洗再冰：洗掉表面保護膜，細菌反而容易跑進去",
+        "要用之前才洗，洗完馬上用；打蛋後記得洗手"
+      ],
+      "ids": [
+        "egg",
+        "duck-egg"
+      ],
+      "no_source": true
+    },
+    "fish": {
+      "lines": [
+        "買回來先去鰓、去內臟，用流動水把腹腔血塊沖乾淨，再擦乾冷藏或冷凍",
+        "處理生魚的砧板、刀子要和熟食分開，用完洗乾淨"
+      ],
+      "ids": [
+        "fish"
+      ],
+      "no_source": true
+    },
+    "corn": {
+      "lines": [
+        "剝掉外葉和玉米鬚，用流動水沖洗",
+        "要連外葉一起蒸烤的，先把外葉沖乾淨"
+      ],
+      "ids": [
+        "sweet-corn"
+      ]
+    },
+    "meat": {
+      "lines": [
+        "生肉不必用水沖洗：沖洗會讓細菌隨水花濺到水槽和旁邊的食材，煮熟才是殺菌的關鍵",
+        "有血水用廚房紙巾擦乾就好；要汆燙去血水的，直接下鍋燙",
+        "處理生肉的砧板、刀子和熟食分開，碰過生肉要洗手"
+      ],
+      "ids": [
+        "chicken",
+        "duck",
+        "goat",
+        "beef",
+        "pork"
+      ],
+      "no_source": true
+    }
+  }
+}

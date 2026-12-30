@@ -1,0 +1,31 @@
+{
+  "name": "food-helper-linebot",
+  "version": "1.0.0",
+  "description": "食材小幫手 LINE 機器人：怎麼挑、熟了沒、怎麼保存、搭配好夥伴、禁忌",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon index.js",
+    "start": "node index.js",
+    "try": "node scripts/try.js",
+    "test": "node --test",
+    "market": "node scripts/market.js"
+  },
+  "keywords": [
+    "linebot",
+    "食材"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.22.3",
+    "linebot": "^1.6.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
