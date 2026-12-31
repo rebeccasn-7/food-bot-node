@@ -250,7 +250,7 @@ export const textCard = (text, item = null, buttons = null) => {
 }
 
 // 今日菜價卡片。info 是 utils/market.js 的 priceOf() 算出來的結果；null 代表查不到
-export const priceCard = (item, info, inSeasonNow = true, monthsText = '') => {
+export const priceCard = (item, info, inSeasonNow = true, monthsText = '', loadingNow = false) => {
   const title = `【${item.name}】今日菜價`
   const body = []
   const plain = [title]
@@ -272,7 +272,9 @@ export const priceCard = (item, info, inSeasonNow = true, monthsText = '') => {
     body.push(smallText('※ 這是批發市場的價格，菜市場、超市的零售價通常會比較高。'))
   } else {
     // 不是產季就直接說；是產季卻查不到，可能是資料暫時連不上
-    const text = inSeasonNow
+    const text = loadingNow
+      ? '行情資料正在下載中（伺服器剛睡醒），大約 1 分鐘後再問我一次 🙏'
+      : inSeasonNow
       ? '最近幾天批發市場沒有查到交易紀錄，可能是行情資料暫時連不上，請晚點再試 🙏'
       : `現在不是${item.name}的產季（產季：${monthsText}），最近幾天批發市場沒有交易紀錄 🍃`
     body.push({ type: 'text', text, size: 'sm', wrap: true, color: '#333333' })

@@ -37,3 +37,4 @@ if (keyword === '--check') {
   if (!names.length) console.log(`找不到名稱裡有「${keyword}」的作物，換個寫法試試看（例如高麗菜在市場上叫「甘藍」）`)
   for (const name of names) console.log(name)
 }
+process.exit()   // 背景的計時器不用等，直接結束

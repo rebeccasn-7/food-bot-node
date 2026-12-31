@@ -11,7 +11,7 @@ import { questionsOf, evaluate, ripenessLabel } from '../utils/selfCheck.js'
 // 之後用 cards.listCard()、cards.textCard() 這樣呼叫
 import * as cards from '../templates/cards.js'
 import icons from '../utils/icons.js'
-import { hasMarket, loadRows, priceOf } from '../utils/market.js'
+import { hasMarket, loadRows, priceOf, isLoading } from '../utils/market.js'
 
 // ---------- 使用說明 ----------
 export const HELP_TEXT = [
@@ -52,7 +52,9 @@ export const priceMessages = async (item) => {
   if (!hasMarket(item)) return [cards.textCard(`${item.name}不在農產品批發市場的行情裡，查不到菜價喔 🙏`, item)]
   const rows = await loadRows()          // 從記憶體（或網路）拿行情資料
   const month = currentMonth()
-  return [cards.priceCard(item, priceOf(item, rows), item.season.months.includes(month), formatMonths(item.season.months))]
+  const info = priceOf(item, rows)
+  // 沒查到、而且還在下載 → 卡片會說「下載中，1 分鐘後再問」
+  return [cards.priceCard(item, info, item.season.months.includes(month), formatMonths(item.season.months), !info && isLoading())]
 }
 
 // ---------- 食材的某個項目 ----------

@@ -16,7 +16,11 @@
 
 import { taipeiNow, rocDate } from './text.js'
 
-const API_URL = 'https://data.moa.gov.tw/Service/OpenData/FromM/FarmTransData.aspx'
+// 兩個網址是同一份資料：農業部改名前的舊網域（coa）也還能用，第一個連不上就試第二個
+const API_URLS = [
+  'https://data.moa.gov.tw/Service/OpenData/FromM/FarmTransData.aspx',
+  'https://data.coa.gov.tw/Service/OpenData/FromM/FarmTransData.aspx'
+]
 const REFRESH_HOURS = 3
 
 // 知識庫的名字跟批發市場的名字不一樣時，寫在這裡。沒寫的就直接用食材名稱。
@@ -93,35 +97,69 @@ export const marketNamesOf = (item) => MARKET_NAMES[item.id] || [item.name]
 let cache = { rows: [], fetchedAt: 0 }   // let：之後會換成新的值，所以不用 const
 let loading = null                        // 正在抓的話，大家一起等同一次，不要重複抓
 
-// 從網路抓資料。timeoutMs：最多等幾毫秒（1000 毫秒 = 1 秒）
-const download = async (timeoutMs) => {
-  const res = await fetch(API_URL, {
+// 從一個網址抓資料。timeoutMs：最多等幾毫秒（1000 毫秒 = 1 秒）
+const downloadFrom = async (url, timeoutMs) => {
+  const res = await fetch(url, {
     headers: { 'User-Agent': 'Mozilla/5.0 food-helper-linebot' },
-    signal: AbortSignal.timeout(timeoutMs)     // 等太久就放棄，不要讓使用者一直等
+    signal: AbortSignal.timeout(timeoutMs)     // 等太久就放棄
   })
-  if (!res.ok) throw new Error(`行情 API 回應 ${res.status}`)
+  if (!res.ok) throw new Error(`回應 ${res.status}`)
   // 有些政府網站的檔案開頭會多一個看不見的 BOM 字元，先拿掉再解析 JSON
   const text = (await res.text()).replace(/^\uFEFF/, '')
   const rows = JSON.parse(text)
-  if (!Array.isArray(rows)) throw new Error('行情 API 回傳的不是陣列')
+  if (!Array.isArray(rows) || !rows.length) throw new Error('回傳的不是行情資料')
   return rows
 }
 
+// 依序試每個網址，有一個成功就好；全部失敗就把每個網址的錯誤原因一起丟出去
+const download = async (timeoutMs) => {
+  const reasons = []
+  for (const url of API_URLS) {
+    try {
+      return await downloadFrom(url, timeoutMs)
+    } catch (error) {
+      // error.cause?.code 是比較詳細的原因，例如 ENOTFOUND（找不到網站）、ECONNRESET（連線被切斷）
+      reasons.push(`${new URL(url).host}：${error.cause?.code || error.name}｜${error.message}`)
+    }
+  }
+  throw new Error(reasons.join('；'))
+}
+
+let retryTimer = null   // 失敗後「1 分鐘後再試」的計時器
+
+// 在背景開始下載（已經在下載就不重複）。失敗的話 1 分鐘後自動再試一次
+const startDownload = (timeoutMs) => {
+  if (loading) return loading
+  loading = download(timeoutMs)
+    .then(rows => {
+      cache = { rows, fetchedAt: Date.now() }
+      console.log(`菜價更新完成：${rows.length} 筆`)
+      return rows
+    })
+    .catch(error => {
+      console.log('抓菜價失敗：', error.message)
+      if (!retryTimer) {
+        retryTimer = setTimeout(() => { retryTimer = null; startDownload(45000) }, 60 * 1000)
+        retryTimer.unref?.()   // unref：這個計時器不會讓程式停不下來（例如跑測試、小工具時）
+      }
+      return cache.rows      // 抓失敗時，有舊資料就先用舊的（可能是空陣列）
+    })
+    .finally(() => { loading = null })   // finally：不管成功失敗都會執行
+  return loading
+}
+
+// 現在是不是正在下載（給卡片顯示「下載中」用）
+export const isLoading = () => loading !== null
+
 // 取得行情資料：記憶體裡的還新鮮就直接用，太舊或沒有才去抓
-export const loadRows = async (timeoutMs = 8000) => {
+// waitMs：使用者在等的時候，最多等幾毫秒；時間到了下載還沒好，就先回答，下載繼續在背景跑
+export const loadRows = async (waitMs = 9000) => {
   const fresh = Date.now() - cache.fetchedAt < REFRESH_HOURS * 60 * 60 * 1000
   if (cache.rows.length && fresh) return cache.rows
-  if (!loading) {
-    loading = download(timeoutMs)
-      .then(rows => { cache = { rows, fetchedAt: Date.now() }; return rows })
-      .finally(() => { loading = null })   // finally：不管成功失敗都會執行
-  }
-  try {
-    return await loading
-  } catch (error) {
-    console.log('抓菜價失敗：', error.message)
-    return cache.rows      // 抓失敗時，有舊資料就先用舊的（可能是空陣列）
-  }
+  const job = startDownload(45000)    // 政府網站有時候很慢，下載本身最多等 45 秒
+  // Promise.race：兩個裡面先完成的那個算數 → 下載好了就用新資料，等太久就先用目前有的
+  const timeout = new Promise(resolve => setTimeout(() => resolve(cache.rows), waitMs).unref?.())
+  return Promise.race([job, timeout])
 }
 
 // 行情每天上午 10:30 左右更新。這段時間內，還沒拿到「今天」的資料就每 15 分鐘試一次
@@ -145,9 +183,9 @@ export const shouldRefresh = (now = new Date()) => {
 
 // 啟動時先抓一次，之後每 15 分鐘檢查「要不要重新抓」（index.js 會呼叫）
 export const startMarketRefresh = () => {
-  loadRows(30000)
+  startDownload(45000)
   setInterval(() => {
-    if (shouldRefresh()) { cache.fetchedAt = 0; loadRows(30000) }
+    if (shouldRefresh()) startDownload(45000)
   }, CHECK_MINUTES * 60 * 1000)
 }
 
